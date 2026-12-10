@@ -131,22 +131,22 @@
     /* Base unit. Print: 1mm; screen preview: 1.6px (~3.78px = 1mm at 96dpi). */
     --u: 1.6px;
 
-    /* Font-size scale (9 steps). Every font-size in this template references
-       one of these. Off-scale px drift is forbidden (style_check rule 8);
-       `calc(var(--fs-N) * k)` is allowed ONLY for COMPONENTS.md variants.
-       The posterly portrait original used a few off-scale sizes (28u title,
-       17u section title, 14u subtitle/eqn/callout); they are snapped to the
-       nearest scale token here so the template stays at exactly 9 steps. */
-    --fs-1: calc(9 * var(--u));    /* micro label                */
-    --fs-2: calc(10 * var(--u));   /* small caption              */
-    --fs-3: calc(11 * var(--u));   /* caption / table            */
-    --fs-4: calc(12 * var(--u));   /* body text                  */
-    --fs-5: calc(13 * var(--u));   /* equation / emphasis        */
-    --fs-6: calc(15 * var(--u));   /* subtitle                   */
-    --fs-7: calc(16 * var(--u));   /* section title              */
-    --fs-8: calc(22 * var(--u));   /* banner number              */
-    --fs-9: calc(32 * var(--u));   /* main title                 */
-
+    /* Font-size scale (9 steps), calibrated for 24in x 36in (610 x 914 mm)
+       portrait boards (1 print --u = 1mm ≈ 2.835pt). Do NOT reuse the 60in
+       landscape scale (12u = 34pt body, 32u = 91pt title): on a 610mm wide
+       canvas that wraps titles into 4-5 lines and overflows real content.
+       Every font-size in this template references one of these tokens
+       (style_check rule 8); `calc(var(--fs-N) * k)` is allowed ONLY for
+       COMPONENTS.md variants. */
+    --fs-1: calc(5.5 * var(--u));   /* micro label        (~15.6 pt) */
+    --fs-2: calc(6.2 * var(--u));   /* small caption      (~17.6 pt) */
+    --fs-3: calc(7.0 * var(--u));   /* caption / table    (~19.8 pt) */
+    --fs-4: calc(8.0 * var(--u));   /* body text          (~22.7 pt) */
+    --fs-5: calc(9.0 * var(--u));   /* authors / equation (~25.5 pt) */
+    --fs-6: calc(10.5 * var(--u));  /* subtitle           (~29.8 pt) */
+    --fs-7: calc(11.5 * var(--u));  /* section title      (~32.6 pt) */
+    --fs-8: calc(16.0 * var(--u));  /* display number     (~45.4 pt) */
+    --fs-9: calc(20.0 * var(--u));  /* main title         (~56.7 pt) */
     /* Fonts. Override at :root if your venue mandates a specific family.
        Whitelist (style_check rule 7): serif body, sans heads, mono code. */
     --font-serif: "Charter", "Source Serif Pro", "Georgia", serif;
@@ -268,7 +268,7 @@
     display: grid;
     grid-template-columns: 1fr minmax(50%, auto) 1fr;   /* equal side tracks (1fr) -> the title track is centred on the poster, not just between the side blocks; the centre track is floored at 50% so a one-line title still fills it (else a short title measures narrow and trips a false HEADER/TITLE-SQUEEZED). Best-effort: a side block wide enough to clamp its 1fr track can still pull the title off-centre. */
     align-items: center;
-    gap: calc(14 * var(--u));
+    gap: calc(10 * var(--u));
     padding: calc(1 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u));
     border-bottom: calc(2 * var(--u)) solid var(--accent);
   }
@@ -277,16 +277,15 @@
     justify-self: start;          /* anchor to the far-left edge so the centre track stays centred */
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    min-width: calc(80 * var(--u));
+    min-width: calc(65 * var(--u));
     text-align: center;
     border-right: calc(1 * var(--u)) solid var(--border-soft);
-    padding-right: calc(10 * var(--u));
+    padding-right: calc(8 * var(--u));
   }
-  /* Portrait venue mark: snapped 28u -> --fs-9 (32u). */
   .venue-badge .vb-venue {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: var(--fs-9);
+    font-size: var(--fs-8);
     color: var(--accent-deep);
     line-height: 1;
     letter-spacing: -0.5px;
@@ -308,8 +307,8 @@
   }
 
   .title-block { text-align: center; min-width: 0; }
-  /* Portrait title snapped 28u -> --fs-9 (32u). The reader is closer and the
-     canvas is narrower, so the type still feels appropriately scaled. */
+  /* Portrait title at --fs-9 (20u ≈ 57pt) — legible across the aisle
+     without wrapping into 4-5 lines on a 610mm canvas. */
   .title {
     font-family: var(--font-sans);
     font-weight: 800;
@@ -319,7 +318,7 @@
     letter-spacing: -0.5px;
   }
   .title .accent { color: var(--emph); }
-  /* subtitle snapped 14u -> --fs-6 (15u). */
+  /* Subtitle at --fs-6 (10.5u ≈ 30pt). */
   .subtitle {
     font-family: var(--font-sans);
     font-weight: 500;
@@ -342,7 +341,7 @@
     font-weight: 400;
     display: block;
     margin-top: calc(2 * var(--u));
-    font-size: var(--fs-3);
+    font-size: var(--fs-4);
   }
 
   .right-block {
@@ -352,9 +351,9 @@
   }
   .qr-block { display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u)); }
   .qr-block img {
-    width: calc(75 * var(--u));
-    height: calc(75 * var(--u));
-    border: calc(2 * var(--u)) solid var(--accent);
+    width: calc(52 * var(--u));
+    height: calc(52 * var(--u));
+    border: calc(1.5 * var(--u)) solid var(--accent);
     border-radius: calc(4 * var(--u) * var(--rs));
     background: white;
     padding: calc(2 * var(--u));
@@ -365,22 +364,22 @@
     color: var(--accent);
     font-weight: 600;
   }
-  /* Optional logo slot — drop your lab logo here. Keep rendered height ~75u to
-     match QR; otherwise the header grows and steals vertical space.
+  /* Optional logo slot — drop your lab logo here. Keep rendered height ~52u to
+     match QR on 610mm portrait; otherwise the header grows and squeezes the title.
      LOGO CONTRACT: a logo whose own SVG/PNG carries brand colors must be
      marked `data-color-exempt="logo"` so style_check exempts it from the
      palette / inline-style gates, e.g.:
        <div class="logo-slot"><img src="assets/logos/lab.png" alt="Lab"
             data-color-exempt="logo"></div>
      Inline-SVG logos carry the attribute on the <svg> element itself. */
-  .logo-slot img { height: calc(75 * var(--u)); width: auto; max-width: calc(300 * var(--u)); object-fit: contain; display: block; }
+  .logo-slot img { height: calc(52 * var(--u)); width: auto; max-width: calc(200 * var(--u)); object-fit: contain; display: block; }
   /* Logo size classes on .logo-slot -- pick from the file's aspect ratio (SKILL.md Gate E).
-     tall/square sit at the QR-matched slot height; wide is intentionally shorter (~68% of the
+     tall/square sit at the QR-matched slot height; wide is intentionally shorter (~67% of the
      QR) and width-capped so a long wordmark doesn't out-mass the title. Do NOT combine these
      with logo-stack (that row is width-normalized, below). */
   .logo-slot.logo-tall img,
-  .logo-slot.logo-square img { height: calc(75 * var(--u)); }
-  .logo-slot.logo-wide img  { height: calc(51 * var(--u)); max-width: calc(125 * var(--u)); }   /* <22% of the ~586u portrait header */
+  .logo-slot.logo-square img { height: calc(52 * var(--u)); }
+  .logo-slot.logo-wide img  { height: calc(35 * var(--u)); max-width: calc(115 * var(--u)); }   /* <20% of the ~586u portrait header */
   /* Logo chip: a solid backing that keeps a transparent / edge-white logo legible on a
      colored/dark header (white chip) or a light header (.logo-chip-dark); the padding + radius
      fold a stray white box into a deliberate rounded tile (SKILL.md Gate E, Background). */
@@ -394,16 +393,16 @@
      user provided — never fabricate a seal). Each img MUST carry
      data-color-exempt="logo"; height pairs with the QR. */
   .logo-row { display: flex; align-items: center; gap: calc(4 * var(--u)); }
-  .logo-row img { height: calc(58 * var(--u)); width: auto; display: block; }
+  .logo-row img { height: calc(42 * var(--u)); width: auto; display: block; }
   .logo-row .lr-item {
     display: flex; flex-direction: column; align-items: center;
     gap: calc(2 * var(--u));
     background: var(--bg-card);
     border: 1px solid var(--border-soft);
     border-radius: calc(3 * var(--u) * var(--rs));
-    padding: calc(3 * var(--u)) calc(5 * var(--u));
+    padding: calc(2.5 * var(--u)) calc(4 * var(--u));
   }
-  .logo-row .lr-item img { height: calc(48 * var(--u)); }
+  .logo-row .lr-item img { height: calc(36 * var(--u)); }
   .logo-row .lr-label {
     font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-1);
     color: var(--text-secondary); text-align: center; line-height: 1.15;
@@ -422,7 +421,7 @@
      right-block to a column so the logos sit ABOVE the QR. */
   .right-block:has(.logo-stack) { flex-direction: column; align-items: flex-end; }
   /* venue badge may carry the official venue logo above its text line */
-  .venue-badge img { height: calc(46 * var(--u)); width: auto; display: block; margin: 0 auto calc(2 * var(--u)); }
+  .venue-badge img { height: calc(36 * var(--u)); width: auto; display: block; margin: 0 auto calc(2 * var(--u)); }
   .venue-badge .vb-title { font-family: var(--font-sans); font-weight: 800; font-size: var(--fs-5); color: var(--accent-deep); letter-spacing: 0.5px; }
 
   /* =========================================================
@@ -455,7 +454,7 @@
   .card {
     background: var(--bg-card);
     border-radius: calc(5 * var(--u) * var(--rs));
-    padding: calc(5 * var(--u)) calc(10 * var(--u));
+    padding: calc(5 * var(--u)) calc(8 * var(--u));
     border: calc(1 * var(--u)) solid var(--border-soft);
     box-shadow: var(--shadow-card);
     position: relative;
@@ -468,7 +467,7 @@
     background: var(--bg-emphasis);
   }
 
-  /* section-title snapped 17u -> --fs-7 (16u). */
+  /* Section title at --fs-7 (11.5u ≈ 33pt). */
   .section-title {
     font-family: var(--font-sans);
     font-weight: 700;
@@ -488,27 +487,27 @@
   .section-title:not(:has(.st-text)) .num { float: left; margin-right: calc(5 * var(--u)); }
   .section-title .num {
     display: inline-flex; align-items: center; justify-content: center;
-    width: calc(24 * var(--u)); height: calc(24 * var(--u));
+    width: calc(18 * var(--u)); height: calc(18 * var(--u));
     background: var(--accent); color: var(--accent-ink);
     border-radius: 50%;
-    font-size: var(--fs-6); font-weight: 700;
+    font-size: var(--fs-4); font-weight: 700;
     flex-shrink: 0;
   }
   /* Inline "★ key/headline" tag inside a section title (replaces inline styles). */
   .section-title .tag-key {
     color: var(--emph);
-    font-size: var(--fs-4);
+    font-size: var(--fs-3);
   }
 
-  /* Body text — snapped 13u -> --fs-5. The 2-column portrait gives each column
-     enough width to carry a meatier line height comfortably. */
+  /* Body text at --fs-4 (8u ≈ 23pt) — fits ~65 chars/line cleanly in a
+     286mm portrait column without overflowing real figures and equations. */
   .body-text, .card p, .card li {
     font-family: var(--font-serif);
-    font-size: var(--fs-5);
+    font-size: var(--fs-4);
     line-height: 1.35;
     color: var(--text-primary);
   }
-  .card ul, .card ol { padding-left: calc(20 * var(--u)); }
+  .card ul, .card ol { padding-left: calc(14 * var(--u)); }
   .card li { margin-bottom: calc(2 * var(--u)); }
 
   .keyword       { color: var(--accent); font-weight: 700; }
